@@ -3,6 +3,7 @@
 package com.lagradost.cloudstream3.ui.player
 
 import android.annotation.SuppressLint
+import android.app.ActivityManager
 import android.content.Context
 import android.content.DialogInterface
 import android.graphics.Bitmap
@@ -93,6 +94,7 @@ import com.lagradost.cloudstream3.ui.player.live.LiveHelper
 import com.lagradost.cloudstream3.ui.player.live.PREFERRED_LIVE_OFFSET
 import com.lagradost.cloudstream3.ui.settings.Globals.EMULATOR
 import com.lagradost.cloudstream3.ui.settings.Globals.PHONE
+import com.lagradost.cloudstream3.ui.settings.Globals.TV
 import com.lagradost.cloudstream3.ui.settings.Globals.isLayout
 import com.lagradost.cloudstream3.ui.subtitles.SaveCaptionStyle
 import com.lagradost.cloudstream3.ui.subtitles.SubtitlesFragment.Companion.applyStyle
@@ -279,6 +281,12 @@ class CS3IPlayer : IPlayer {
         return imageGenerator.hasPreview()
     }
 
+    private fun isLowMemoryTv(context: Context): Boolean {
+        if (!isLayout(TV)) return false
+        val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+        return manager != null && (manager.isLowRamDevice || manager.memoryClass <= 128)
+    }
+
     override fun loadPlayer(
         context: Context,
         sameEpisode: Boolean,
@@ -308,10 +316,11 @@ class CS3IPlayer : IPlayer {
         // release the current exoplayer and cache
         releasePlayer()
 
+        val generatePreviews = preview && !isLowMemoryTv(context)
         if (link != null) {
             // only video support atm
             (imageGenerator as? PreviewGenerator)?.let { gen ->
-                if (preview) {
+                if (generatePreviews) {
                     gen.load(link, sameEpisode)
                 } else {
                     gen.clear(sameEpisode)
@@ -321,7 +330,7 @@ class CS3IPlayer : IPlayer {
             loadOnlinePlayer(context, link)
         } else if (data != null) {
             (imageGenerator as? PreviewGenerator)?.let { gen ->
-                if (preview) {
+                if (generatePreviews) {
                     gen.load(context, data, sameEpisode)
                 } else {
                     gen.clear(sameEpisode)
@@ -1092,6 +1101,14 @@ class CS3IPlayer : IPlayer {
         /** External audio tracks to merge with the video */
         audioSources: List<MediaSource> = emptyList()
     ): ExoPlayer {
+        val buffer = PlaybackBuffer(
+            isLayout(TV), isLowMemoryTv(context), cacheSize, videoBufferMs,
+            DefaultLoadControl.DEFAULT_TARGET_BUFFER_BYTES,
+            DefaultLoadControl.DEFAULT_MIN_BUFFER_MS,
+            DefaultLoadControl.DEFAULT_MAX_BUFFER_MS,
+            DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_MS,
+            DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS,
+        )
         val exoPlayerBuilder =
             ExoPlayer.Builder(context)
                 .setMediaSourceFactory(
@@ -1261,24 +1278,11 @@ class CS3IPlayer : IPlayer {
                 .setSeekParameters(SeekParameters(toleranceBeforeUs, toleranceAfterUs))
                 .setLoadControl(
                     DefaultLoadControl.Builder()
-                        .setTargetBufferBytes(
-                            if (cacheSize <= 0) {
-                                DefaultLoadControl.DEFAULT_TARGET_BUFFER_BYTES
-                            } else {
-                                if (cacheSize > Int.MAX_VALUE) Int.MAX_VALUE else cacheSize.toInt()
-                            }
-                        )
-                        .setBackBuffer(
-                            30000,
-                            true
-                        )
+                        .setTargetBufferBytes(buffer.targetBytes)
+                        .setBackBuffer(buffer.backMs, buffer.backMs > 0)
                         .setBufferDurationsMs(
-                            DefaultLoadControl.DEFAULT_MIN_BUFFER_MS,
-                            if (videoBufferMs <= 0) {
-                                DefaultLoadControl.DEFAULT_MAX_BUFFER_MS
-                            } else {
-                                videoBufferMs.toInt()
-                            },
+                            buffer.minMs,
+                            buffer.maxMs,
                             DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_MS,
                             DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS
                         ).build()

@@ -2,6 +2,7 @@ package com.lagradost.cloudstream4.compose
 
 import android.app.UiModeManager
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
 import androidx.compose.runtime.Composable
@@ -24,9 +25,10 @@ value class DeviceLayout(private val value: Int) {
             val uiModeManager = context.getSystemService(Context.UI_MODE_SERVICE) as UiModeManager?
             // AFT = Fire TV
             val model = Build.MODEL.lowercase()
-            return uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION || Build.MODEL.contains(
-                "AFT"
-            ) || model.contains("firestick") || model.contains("fire tv") || model.contains("chromecast")
+            return uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
+                context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
+                Build.MODEL.contains("AFT") || model.contains("firestick") ||
+                model.contains("fire tv") || model.contains("chromecast")
         }
         internal fun layoutToFlag(context : Context, from : Int): DeviceLayout {
             return when(from) {
