@@ -1,0 +1,11 @@
+<resources>
+    <string name="biometric_authentication_title">LaMejorFamilia আনলক কৰক</string>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="blank_repo_message">LaMejorFamiliaত কোনো চাইট ডিফল্টভাৱে ইনষ্টল হোৱা নাই। আপুনিয়ে ৰিপ\'জিট\'ৰিবোৰৰ পৰা চাইটসমূহ ইনষ্টল কৰিব লাগিব। \n \nআমাৰ Discordত যোগদান কৰক বা অনলাইন বিচাৰক।</string>
+    <string name="download_all_plugins_from_repo">সতর্কতা: LaMejorFamilia কোৱা নাই যে তৃতীয় পক্ষৰ বৃদ্ধিসমূহ ব্যৱহাৰ কৰিবলৈ আপুনি সম্পূৰ্ণ দায়িত্ব ল\'ব আৰু কোনো সহায় নাপাব!</string>
+    <string name="battery_dialog_message">ক্লাউডষ্ট্ৰিমক পটভূমিত চলাবলৈ অনুমতিৰ প্ৰয়োজন যাতে চাবস্ক্ৰাইব কৰা টিভি শ্ব\'সমূহৰ বাবে নিৰৱচ্ছিন্ন ডাউনলোড আৰু জাননীসমূহ নিশ্চিত কৰিব পাৰি। এটা অনুৰোধ সংলাপ প্ৰদৰ্শন কৰিবলে ঠিক আছে টিপক। তাৰ পিছত, \'Allow\' টিপক।\n\nঅনুগ্ৰহ কৰি মন কৰক, এই অনুমতিৰ অৰ্থ এইটো নহয় যে LaMejorFamilia এ আপোনাৰ বেটাৰী শেষ কৰিব। ই কেৱল প্ৰয়োজনৰ সময়তহে পটভূমিত কাম কৰিব, যেনে জাননী লাভ কৰাৰ সময়ত বা অফিচিয়েল এক্সটেনচনৰ পৰা ভিডিঅ’ ডাউনলোড কৰাৰ সময়ত।</string>
+    <string name="app_info_intent_error">LaMejorFamilia-ৰ App Info খুলিব পৰা নগ\'ল।</string>
+    <string name="biometric_warning">আপোনাৰ LaMejorFamilia ডেটা এতিয়া সংৰক্ষণ কৰা হৈছে। এইৰ সম্ভাৱনা অত্যন্ত কম, কিন্তু সকলো ডিভাইচৰ ব্যৱহাৰ ভিন্ন হ\'ব পাৰে। যদি এপ্লিকেচনটোত প্রবেশ কৰিব নোৱাৰা অৱস্থাত পৰাৰ কম সম্ভাৱনাৰ ঘটনা ঘটে, তেন্তে সম্পূৰ্ণভাবে এপ্প ডেটা মচি দিয়ক আৰু সংৰক্ষণৰ পৰা পুনৰুদ্ধাৰ কৰক। কোনো অশান্তিৰ বাবে আমাৰ দুখিত হওক।</string>
+    <string name="play_with_app_name">LaMejorFamiliaৰে প্লে কৰক</string>
+    <string name="cs3wiki">LaMejorFamilia ৱিকি</string>
+</resources>

@@ -2,6 +2,10 @@ package com.lagradost.cloudstream3.ui.account
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.util.Log
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.collectAsState
@@ -35,7 +39,7 @@ import kotlinx.collections.immutable.persistentMapOf
 
 class AccountSelectActivity2 : FragmentActivity(), BiometricCallback {
     companion object {
-        var hasLoggedIn: Boolean = false
+        var unlocked: Int? = null
         const val IS_FROM_MAIN_ACTIVITY = "isFromMainActivity"
         const val IS_EDITING_FROM_MAIN_ACTIVITY = "isEditingFromMainActivity"
         /** Lumora: se guarda cuando la persona ya configuró su perfil la primera vez */
@@ -51,22 +55,10 @@ class AccountSelectActivity2 : FragmentActivity(), BiometricCallback {
         // Are we invoked from the main activity to edit it?
         val isFromMainActivity = intent.getBooleanExtra(IS_FROM_MAIN_ACTIVITY, false)
 
-        // Lumora: primera vez que se abre la app -> mostrar la pantalla de perfiles en modo
-        // edición para que cada persona cree o renombre su propio perfil.
+        // Present profiles before the first login.
         val isFirstRun = !isEditingFromMainActivity && !isFromMainActivity &&
             !PreferenceManager.getDefaultSharedPreferences(this)
                 .getBoolean(LUMORA_FIRST_RUN_DONE_KEY, false)
-
-        /**
-         * Sometimes we start this activity when we have already logged in
-         * For example when using cloudstreamsearch://
-         *
-         * In those cases we want to just go to the main activity instantly
-         **/
-        if (hasLoggedIn && !isEditingFromMainActivity && !isFromMainActivity) {
-            navigateToMainActivity()
-            return
-        }
 
         /**
          * Here we set the themes, this *can* be deferred for faster instant login,
@@ -84,6 +76,20 @@ class AccountSelectActivity2 : FragmentActivity(), BiometricCallback {
          * To avoid touching the UI layer, we use the raw state before the viewmodel is created
          * to enable us to skip account selection but still use the ergonomics of AccountState
          * */
+        val profiles = DataStoreHelper.accounts
+        if (profiles.any { it.lockPin?.let(ProfilePin::valid) == true }) {
+            lifecycleScope.launch {
+                val upgraded = withContext(Dispatchers.Default) {
+                    profiles.map { account ->
+                        val old = account.lockPin
+                        if (old != null && ProfilePin.valid(old)) account.copy(lockPin = ProfilePin.encode(old)) else account
+                    }.toTypedArray()
+                }
+                if (DataStoreHelper.accounts.contentEquals(profiles)) DataStoreHelper.accounts = upgraded
+                recreate()
+            }
+            return
+        }
         val defaultName = getString(R.string.default_account)
         val defaultAccount = Account(
             keyIndex = 0,
@@ -91,7 +97,7 @@ class AccountSelectActivity2 : FragmentActivity(), BiometricCallback {
             defaultImageIndex = 0,
         )
         val initialState = AccountState(
-            canEditAccount = isEditingFromMainActivity || isFirstRun,
+            canEditAccount = isEditingFromMainActivity,
             lastLoginKeyIndex = DataStoreHelper.selectedKeyIndex,
             accounts = SearchableData.from(
                 /** We must always have a default account
@@ -103,14 +109,14 @@ class AccountSelectActivity2 : FragmentActivity(), BiometricCallback {
         )
 
         val settings = AppSettings(this)
-        val skipAccountSelection = settings.security.skipAccountSelection.get()
+        val skipAccountSelection = settings.security.skipAccountSelection.get() && initialState.accounts.data.values.none { it.lockPin != null }
 
-        /** Don't show account selection if there is only one account that exists */
+        // Only bypass the picker when explicitly requested and no profile is locked.
         if (
             !isFromMainActivity &&
             !isEditingFromMainActivity &&
             !isFirstRun &&
-            (skipAccountSelection || initialState.accounts.data.size == 1)
+            skipAccountSelection
         ) {
             /** We must have an account without a pin */
             val currentAccount = initialState.accounts.data[initialState.lastLoginKeyIndex]
@@ -165,7 +171,7 @@ class AccountSelectActivity2 : FragmentActivity(), BiometricCallback {
             }
             val state by viewModel.state.collectAsState()
             if (state.loggedInWith != null) {
-                navigateToMainActivity()
+                androidx.compose.runtime.LaunchedEffect(state.loggedInWith) { navigateToMainActivity() }
             }
             CloudStreamThemeAppSettings {
                 AccountScreen.Content(state, viewModel::onAction)
@@ -175,12 +181,13 @@ class AccountSelectActivity2 : FragmentActivity(), BiometricCallback {
 
     @SuppressLint("UnsafeIntentLaunch")
     private fun navigateToMainActivity() {
-        hasLoggedIn = true
+        unlocked = DataStoreHelper.selectedKeyIndex
         PreferenceManager.getDefaultSharedPreferences(this).edit {
             putBoolean(LUMORA_FIRST_RUN_DONE_KEY, true)
         }
         // We want to propagate any intent we get here to MainActivity since this is just an intermediary
-        openActivity(MainActivity::class.java, baseIntent = intent)
+        val next = android.content.Intent(intent).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        openActivity(MainActivity::class.java, baseIntent = next)
         finish() // Finish the account selection activity
     }
 

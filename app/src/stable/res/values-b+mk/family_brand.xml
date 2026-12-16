@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="download_all_plugins_from_repo">Предупредување: LaMejorFamilia не презема никаква одговорност за користење на екстензии од трети страни и не обезбедува никаква поддршка за нив!</string>
+    <string name="play_with_app_name">Играј со LaMejorFamilia</string>
+    <string name="blank_repo_message">LaMejorFamilia нема стандардно инсталирани приклучоци. Треба сам да инсталираш приклучоци.\n\nПридружи се на нашиот Discord и дознај повеќе или барај онлајн.</string>
+    <string name="app_info_intent_error">Не може да се отворат информациите за апликацијата LaMejorFamilia.</string>
+    <string name="biometric_warning">Сега е направена резервна копија на твоите податоци на LaMejorFamilia. Иако можноста за ова е многу мала, сите уреди можат да се однесуваат поинаку. Во ретки случаи, кога ќе се изгубиш пристап до апликацијата, целосно исчисти ги податоците на апликацијата и врати ги од резервната копија. Многу ни е жал за какви било непријатности што произлегуваат од ова.</string>
+    <string name="biometric_authentication_title">Отклучи LaMejorFamilia</string>
+    <string name="battery_dialog_message">За да се обезбедат непрекинати преземања и известувања за претплатените ТВ серии, LaMejorFamilia треба дозвола за работа во позадина. Со притискање на „ОК“, ќе ви биде прикажан дијалог за барање дозвола. Ве молиме, притиснете „Дозволи“.\n\nИмајте предвид дека оваа дозвола не значи дека LaMejorFamilia ќе ја троши вашата батерија. Ќе работи во позадина само кога е потребно, како на пример при примање известувања или преземање видеа од официјални екстензии.</string>
+    <string name="cs3wiki">LaMejorFamilia Wiki</string>
+</resources>

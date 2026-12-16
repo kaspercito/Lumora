@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">Riproduci con LaMejorFamilia</string>
+    <string name="blank_repo_message">LaMejorFamilia non ha siti installati per impostazione predefinita. È necessario installare i siti dai repository. \n \nUnisciti al nostro Discord o cerca online.</string>
+    <string name="download_all_plugins_from_repo">Attenzione: LaMejorFamilia non si assume alcuna responsabilità per l\'utilizzo di estensioni di terze parti e non fornisce alcun supporto per esse!</string>
+    <string name="biometric_authentication_title">Sblocca LaMejorFamilia</string>
+    <string name="biometric_warning">È stato eseguito il backup dei tuoi dati LaMejorFamilia. Sebbene questa possibilità sia molto bassa, tutti i dispositivi possono comportarsi in modo diverso. Nel raro caso in cui ti venga bloccato l\'accesso all\'app, cancella completamente i dati dell\'app e ripristina da un backup. Siamo molto spiacenti per qualsiasi inconveniente derivanti da questo.</string>
+    <string name="app_info_intent_error">Impossibile aprire le informazioni sull\'app LaMejorFamilia.</string>
+    <string name="battery_dialog_message">Per garantire download e notifiche ininterrotti per le serie TV a cui si è abbonati, LaMejorFamilia necessita dell\'autorizzazione per funzionare in background. Premendo OK, verrà mostrata una finestra di dialogo di richiesta. Premi \"Consenti\".\n\nNota che questa autorizzazione non significa che LaMejorFamilia scaricherà la batteria. Funzionerà in background solo quando necessario, ad esempio quando si ricevono notifiche o si scaricano video da estensioni ufficiali.</string>
+    <string name="cs3wiki">Wiki di LaMejorFamilia</string>
+</resources>

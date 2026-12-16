@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">使用 LaMejorFamilia 播放</string>
+    <string name="blank_repo_message">LaMejorFamilia 預設沒有安裝網站。你需要從儲存庫安裝網站。 \n \n加入我們的 Discord 或在網路上搜尋。</string>
+    <string name="download_all_plugins_from_repo">警告：LaMejorFamilia 不對使用第三方擴充功能承擔任何責任，也不提供任何支援！</string>
+    <string name="biometric_authentication_title">解除鎖定 LaMejorFamilia</string>
+    <string name="app_info_intent_error">無法開啟 LaMejorFamilia 的應用程式資訊頁面。</string>
+    <string name="biometric_warning">您的 LaMejorFamilia 資料已完成備份。儘管可能性非常低，但因不同裝置的行為都有所不同，在極少數情況下，您可能會無法存取本應用程式。此時請完全清除本應用程式的資料，再使用已有的備份進行還原。若因此造成任何不便，我們深感抱歉。</string>
+    <string name="battery_dialog_message">為了確保已訂閱的電視節目的不間斷下載與通知，LaMejorFamilia 需要取得在背景執行的權限。若點選「確定」，將顯示「請求權限」，請選擇「允許」。\n\n請注意，取得此權限並不表示本程式會明顯增加電池用量，而是只在必要時在背景執行，例如取得通知或使用擴充功能下載影片。</string>
+    <string name="cs3wiki">LaMejorFamilia Wiki</string>
+</resources>

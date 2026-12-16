@@ -1,6 +1,12 @@
 package com.lagradost.cloudstream3.ui.account
 
 import android.content.Intent
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import androidx.compose.material3.TextField
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -171,6 +177,10 @@ object AccountScreen {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
+                    androidx.compose.foundation.Image(
+                        painter = painterResource(R.drawable.family_mark), contentDescription = null,
+                        modifier = Modifier.size(64.dp)
+                    )
                     Text(
                         text = if (state.canEditAccount) stringResource(R.string.manage_accounts) else stringResource(
                             R.string.select_an_account
@@ -188,19 +198,18 @@ object AccountScreen {
                                 up = edit
                             })
 
-                    Spacer(modifier = Modifier.height(100.dp))
+                    FamilyCloudButton(state, onAction)
+                    Spacer(modifier = Modifier.height(24.dp))
                 }
             }
         }
     }
 
     enum class WaitForDialogType {
-        RemoveLock,
         NewPassword,
         DeleteAccount,
         NewProfileUrl,
         NewProfilePicture,
-        Login,
     }
 
     @Composable
@@ -211,31 +220,6 @@ object AccountScreen {
         onAction: (AccountAction) -> Unit
     ) {
         when (type) {
-            WaitForDialogType.RemoveLock -> {
-                if (account.lockPin != null) {
-                    EnterPinDialog(
-                        expected = account.lockPin,
-                        onDismissRequest = onDismissRequest,
-                        onCorrect = {
-                            onAction(AccountAction.EditAccount(account.copy(lockPin = null)))
-                        }
-                    )
-                }
-            }
-
-            WaitForDialogType.Login -> {
-                if (account.lockPin != null) {
-                    EnterPinDialog(
-                        expected = account.lockPin,
-                        onDismissRequest = onDismissRequest,
-                        onCorrect = {
-                            onAction(AccountAction.SaveAccount(account))
-                            onAction(AccountAction.EditAccount(null))
-                        }
-                    )
-                }
-            }
-
             WaitForDialogType.NewPassword -> {
                 SetPinDialog(
                     onDismissRequest = onDismissRequest,
@@ -327,17 +311,15 @@ object AccountScreen {
         AlertDialog(
             containerColor = MaterialTheme.colorScheme.background,
             confirmButton = {
-                if (exists) {
+                if (exists && account.keyIndex != 0 && account.keyIndex != DataStoreHelper.selectedKeyIndex) {
                     WhiteButton(text = stringResource(R.string.delete)) {
                         pendingDialog = WaitForDialogType.DeleteAccount
                     }
                 }
                 WhiteButton(text = stringResource(R.string.sort_apply)) {
-                    if (account.lockPin == null) {
-                        onAction(AccountAction.SaveAccount(account))
+                    if (account.name.isNotBlank()) {
+                        onAction(AccountAction.SaveAccount(account.copy(name = account.name.trim())))
                         onAction(AccountAction.EditAccount(null))
-                    } else {
-                        pendingDialog = WaitForDialogType.Login
                     }
                 }
             },
@@ -448,21 +430,16 @@ object AccountScreen {
                         }
                     )
 
-                    if (account.keyIndex != 0) {
-                        SwitchPreferenceWidget(
+                    SwitchPreferenceWidget(
                             modifier = Modifier
                                 .rounded()
                                 .focusOutline(),
                             title = stringResource(R.string.lock_profile),
                             checked = account.lockPin != null,
                             onCheckedChanged = {
-                                pendingDialog = if (account.lockPin == null) {
-                                    WaitForDialogType.NewPassword
-                                } else {
-                                    WaitForDialogType.RemoveLock
-                                }
+                                if (account.lockPin == null) pendingDialog = WaitForDialogType.NewPassword
+                                else onAction(AccountAction.EditAccount(account.copy(lockPin = null)))
                             })
-                    }
 
                 }
             }
@@ -550,100 +527,75 @@ object AccountScreen {
     }
 
     @Composable
-    fun PinTextField(value: String, onValueChange: (String) -> Unit) {
-        BlackTextField(
-            value = value, keyboardOptions = KeyboardOptions.Default.copy(
-                imeAction = ImeAction.Done,
-                autoCorrectEnabled = false,
-                keyboardType = KeyboardType.NumberPassword,
-            ), placeHolder = stringResource(R.string.pin), onValueChange = onValueChange
-        )
+    fun EnterPinDialog(expected: String, onDismissRequest: () -> Unit, onCorrect: () -> Unit) {
+        PinDialog(expected, onDismissRequest) { onCorrect() }
     }
 
     @Composable
-    fun EnterPinDialog(expected: String, onDismissRequest: (() -> Unit), onCorrect: (() -> Unit)) {
-        AlertDialog(
-            containerColor = MaterialTheme.colorScheme.background,
-            onDismissRequest = onDismissRequest,
-            confirmButton = {},
-            dismissButton = {
-                BlackButton(text = stringResource(R.string.cancel), onClick = onDismissRequest)
-            },
-            text = {
-                var inputText by remember { mutableStateOf("") }
-                var hasError by remember { mutableStateOf(false) }
-                Column {
-                    PinTextField(
-                        value = inputText,
-                        onValueChange = { newText ->
-                            if (newText.length == expected.length) {
-                                if (newText == expected) {
-                                    onCorrect()
-                                    onDismissRequest()
-                                } else {
-                                    inputText = ""
-                                    hasError = true
-                                }
-                            } else {
-                                inputText = newText
-                            }
-                        },
-                    )
-                    Spacer(modifier = Modifier.height(MaterialTheme.padding.medium))
-                    if (hasError) {
-                        Text(text = stringResource(R.string.pin_error_incorrect))
+    fun SetPinDialog(onDismissRequest: () -> Unit, onSet: (String) -> Unit) {
+        PinDialog(null, onDismissRequest, onSet)
+    }
+
+    @Composable
+    private fun PinDialog(expected: String?, dismiss: () -> Unit, complete: (String) -> Unit) {
+        var input by remember(expected) { mutableStateOf("") }
+        var repeat by remember(expected) { mutableStateOf("") }
+        var busy by remember { mutableStateOf(false) }
+        var error by remember { mutableStateOf("") }
+        val scope = rememberCoroutineScope()
+        val focus = remember { FocusRequester() }
+        val incorrect = stringResource(R.string.pin_error_incorrect)
+        val ready = !busy && if (expected == null) ProfilePin.valid(input) && input == repeat
+            else input.length in 4..8
+        val submit: () -> Unit = {
+            if (ready && !busy) {
+                busy = true
+                scope.launch {
+                    val result = withContext(Dispatchers.Default) {
+                        if (expected == null) ProfilePin.encode(input)
+                        else if (ProfilePin.verify(expected, input)) expected else null
+                    }
+                    busy = false
+                    if (result != null) {
+                        complete(result)
+                        dismiss()
+                    } else {
+                        error = if (expected != null && ProfilePin.remaining(expected) > 0)
+                            "Demasiados intentos. Espera 30 segundos." else incorrect
+                        input = ""
+                        focus.requestFocus()
                     }
                 }
-            },
-            title = {
-                Text(text = stringResource(R.string.enter_pin))
-            })
-    }
-
-    @Composable
-    fun SetPinDialog(onDismissRequest: (() -> Unit), onSet: ((String) -> Unit)) {
-        var inputText by remember { mutableStateOf("") }
+            }
+        }
         AlertDialog(
             containerColor = MaterialTheme.colorScheme.background,
-            onDismissRequest = onDismissRequest,
-            confirmButton = {
-                if (inputText.length == 4) {
-                    WhiteButton(
-                        text = stringResource(R.string.sort_apply),
-                        onClick = {
-                            onSet(inputText)
-                            onDismissRequest()
-                        })
+            onDismissRequest = dismiss,
+            title = { Text(if (expected == null) "Crear PIN de perfil" else stringResource(R.string.enter_pin)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LaunchedEffect(Unit) { focus.requestFocus() }
+                    val options = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done)
+                    TextField(value = input, onValueChange = {
+                        if (it.length <= 8 && it.all(Char::isDigit)) { input = it; error = "" }
+                    }, singleLine = true, enabled = !busy, modifier = Modifier.focusRequester(focus).focusOutline(),
+                        keyboardOptions = options, visualTransformation = PasswordVisualTransformation(),
+                        label = { Text("PIN · 4 a 8 dígitos") })
+                    if (expected == null) {
+                        TextField(value = repeat, onValueChange = {
+                            if (it.length <= 8 && it.all(Char::isDigit)) repeat = it
+                        }, singleLine = true, enabled = !busy, modifier = Modifier.focusOutline(),
+                            keyboardOptions = options, visualTransformation = PasswordVisualTransformation(),
+                            label = { Text("Repite el PIN") })
+                        if (repeat.isNotEmpty() && repeat != input) Text("Los PIN no coinciden")
+                    }
+                    if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
+                    if (busy) Text("Verificando…")
                 }
             },
-            dismissButton = {
-                BlackButton(text = stringResource(R.string.cancel), onClick = onDismissRequest)
-            },
-            text = {
-                PinTextField(
-                    value = inputText,
-                    onValueChange = { newText ->
-                        /**
-                         * We require isDigit for SetPin,
-                         * but do not for the EnterPin to avoid inaccessable accounts
-                         * */
-                        val newTextFilter = if (newText.all(Char::isDigit)) {
-                            newText
-                        } else {
-                            newText.filter(Char::isDigit)
-                        }
-
-                        inputText = if (newTextFilter.length <= 4) {
-                            newTextFilter
-                        } else {
-                            newTextFilter.substring(0, 4)
-                        }
-                    },
-                )
-            },
-            title = {
-                Text(text = stringResource(R.string.enter_pin))
-            })
+            confirmButton = { if (ready) WhiteButton(text = stringResource(R.string.sort_apply), onClick = submit) },
+            dismissButton = { BlackButton(text = stringResource(R.string.cancel), onClick = dismiss) }
+        )
     }
 
     @Composable
@@ -845,28 +797,20 @@ object AccountScreen {
         account: Account,
         onAction: (AccountAction) -> Unit
     ) {
-        var waitForLock by remember { mutableStateOf(false) }
-        if (waitForLock && account.lockPin != null) {
-            EnterPinDialog(
-                expected = account.lockPin,
-                onDismissRequest = {
-                    waitForLock = false
-                }, onCorrect = {
-                    onAction(AccountAction.LoginWithAccount(account.keyIndex))
-                })
+        var pendingEdit by remember(account) { mutableStateOf<Boolean?>(null) }
+        fun proceed(editing: Boolean) {
+            if (editing) onAction(AccountAction.EditAccount(account))
+            else onAction(AccountAction.LoginWithAccount(account.keyIndex))
         }
-
-        AccountImage(selected = selected, edit = edit, account = account, onClick = {
-            if (edit) {
-                onAction(AccountAction.EditAccount(account))
-            } else if (account.lockPin != null) {
-                waitForLock = true
-            } else {
-                onAction(AccountAction.LoginWithAccount(account.keyIndex))
+        fun request(editing: Boolean) {
+            if (account.lockPin == null) proceed(editing) else pendingEdit = editing
+        }
+        pendingEdit?.let { editing ->
+            account.lockPin?.let { pin ->
+                EnterPinDialog(pin, { pendingEdit = null }) { proceed(editing) }
             }
-        }, onLongClick = {
-            /** Long click -> edit without having to press the edit button for better UX */
-            onAction(AccountAction.EditAccount(account))
-        })
+        }
+        AccountImage(selected = selected, edit = edit, account = account,
+            onClick = { request(edit) }, onLongClick = { request(true) })
     }
 }

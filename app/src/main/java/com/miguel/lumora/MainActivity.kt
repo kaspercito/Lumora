@@ -10,6 +10,8 @@ import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Rect
 import android.os.Bundle
+import com.lagradost.cloudstream3.ui.account.AccountSelectActivity2
+import com.lagradost.cloudstream3.ui.account.FamilyCloud
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -1206,6 +1208,13 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
         setNavigationBarColorCompat(R.attr.primaryGrayBackground)
         updateLocale()
         super.onCreate(savedInstanceState)
+        if (AccountSelectActivity2.unlocked != com.lagradost.cloudstream3.utils.DataStoreHelper.selectedKeyIndex &&
+            com.lagradost.cloudstream3.utils.DataStoreHelper.getCurrentAccount()?.lockPin != null) {
+            startActivity(Intent(this, AccountSelectActivity2::class.java))
+            finish()
+            return
+        }
+        FamilyCloud.observe(this)
         try {
             if (isCastApiAvailable()) {
                 CastContext.getSharedInstance(this) { it.run() }

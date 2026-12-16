@@ -72,7 +72,10 @@ class HomeViewModel : ViewModel() {
                         resume.parentId.toString()
                     )
 
-                    val data = if (headerCache == null) {
+                    val familyHeader = getKey<DownloadObjects.DownloadHeaderCached>(
+                        "${DataStoreHelper.currentAccount}/family_header", resume.parentId.toString()
+                    )
+                    val data = familyHeader ?: if (headerCache == null) {
                         // We store resume watching data in download header cache
                         // Because downloads automatically pruned outdated download headers we
                         // removed resume watching data. We should restore the data for affected users.

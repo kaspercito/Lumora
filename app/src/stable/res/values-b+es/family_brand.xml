@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">Reproducir con LaMejorFamilia</string>
+    <string name="blank_repo_message">LaMejorFamilia no tiene sitios instalados por defecto. Necesitas instalar los sitios desde los repositorios. \n \nAñade la URL de un repositorio para empezar.</string>
+    <string name="download_all_plugins_from_repo">Advertencia: ¡LaMejorFamilia no asume ninguna responsabilidad por el uso de extensiones de terceros y no brinda ningún soporte para ellas!</string>
+    <string name="switch_account">Cambiar perfil</string>
+    <string name="add_account">Crear perfil</string>
+    <string name="create_account">Crear perfil</string>
+    <string name="lock_profile">Proteger con PIN</string>
+    <string name="pin_error_length">Usa de 4 a 8 dígitos</string>
+    <string name="select_an_account">¿Quién va a ver?</string>
+    <string name="manage_accounts">Gestionar perfiles</string>
+    <string name="edit_account">Editar perfil</string>
+    <string name="biometric_authentication_title">Desbloquear LaMejorFamilia</string>
+    <string name="biometric_warning">Ahora se ha realizado una copia de seguridad de sus datos de LaMejorFamilia. Aunque la posibilidad de que esto ocurra es muy baja, todos los dispositivos pueden comportarse de forma diferente. En el raro caso de que no puedas acceder a la aplicación, borra completamente los datos de la aplicación y restaura desde una copia de seguridad. Sentimos mucho las molestias que esto pueda ocasionarte.</string>
+    <string name="app_info_intent_error">No se puede abrir la información de la aplicación LaMejorFamilia.</string>
+    <string name="battery_dialog_message">Para garantizar las notificaciones y descargas sin interrupciones de programas de TV suscritos, LaMejorFamilia necesita permiso para ejecutarse en segundo plano. Al presionar Aceptar, se abrirá la información de la aplicación. Presione «Permitir».\n\nTenga en cuenta que este permiso no significa que LaMejorFamilia consumirá la batería. Solo funcionará en segundo plano cuando es necesario, como cuando se reciben notificaciones o se descargan vídeos desde extensiones oficiales.</string>
+    <string name="cs3wiki">Wiki de LaMejorFamilia</string>
+    <string name="lumora_credits">LaMejorFamilia · Miguel · GPL-3.0</string>
+    <string name="default_account">Familia</string>
+</resources>

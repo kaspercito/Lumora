@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">Άνοιγμα με LaMejorFamilia</string>
+    <string name="blank_repo_message">Το LaMejorFamilia δεν έχει προεγκατεστημένους ιστότοπους. Πρέπει να εγκαταστήσετε ιστότοπους μέσω ορισμένων αποθετηρίων. \n \nΒρείτε μας στο Discord ή ψάξτε στο διαδίκτυο.</string>
+    <string name="download_all_plugins_from_repo">Προειδοποίηση: Το LaMejorFamilia δεν αναλαμβάνει καμία ευθύνη για τη χρήση επεκτάσεων τρίτων και δεν παρέχει καμία υποστήριξη για αυτές!</string>
+    <string name="biometric_authentication_title">Ξεκλείδωμα LaMejorFamilia</string>
+    <string name="app_info_intent_error">Αδύνατο άνοιγμα των στοιχείων της εφαρμογής LaMejorFamilia.</string>
+    <string name="battery_dialog_message">Για να εξασφαλιστούν αδιάκοπες λήψεις και ειδοποιήσεις για αναγραφόμενες τηλεοπτικές εκπομπές, το LaMejorFamilia χρειάζεται άδεια για να τρέξει στο παρασκήνιο. Πατώντας OK, θα εμφανιστεί ένας διάλογος αιτήματος. Παρακαλώ πατήστε \\\"Επιτρέπω\\\".\n\nΠαρακαλώ σημειώστε, αυτή η άδεια δεν σημαίνει ότι το LaMejorFamilia θα αποστραγγίσει την μπαταρία σας. Θα λειτουργεί στο παρασκήνιο μόνο όταν είναι απαραίτητο, όπως κατά τη λήψη ειδοποιήσεων ή τη λήψη βίντεο από επίσημες επεκτάσεις.</string>
+    <string name="biometric_warning">Τα δεδομένα σας στο LaMejorFamilia έχουν κάνει back up. Αν και η πιθανότητα είναι πολύ χαμηλή, όλες οι συσκευές συμπεριφέρονται διαφορετικά. Στη σπάνια περίπτωση, που απαγορευτεί η πρόσβασή σας από την εφαρμογή, διαγράψτε τα δεδομένα εφαρμογής και επαναφέρετέ τα από ένα ήδη υπάρχον backup. Συγνώμη για οποιαδήποτε ταλαιπωρία.</string>
+    <string name="cs3wiki">Το Wiki του LaMejorFamilia</string>
+</resources>

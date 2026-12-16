@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">Прайграць праз LaMejorFamilia</string>
+    <string name="blank_repo_message">Прадвызначана на LaMejorFamilia няма ўсталяваных вэб-сайтаў. Вам трэба ўсталяваць вэб-сайты з рэпазіторыяў. \n \nДалучыцеся да нашага сервера Discord або пашукайце ў сетцы.</string>
+    <string name="download_all_plugins_from_repo">Увага: LaMejorFamilia не нясе адказнасці за выкарыстанне старонніх пашырэнняў і не пастаўляе для іх ніякай падтрымцы!</string>
+    <string name="battery_dialog_message">Каб забяспечыць бесперапынныя спампоўкі і апавяшчэнні аб тэлеперадачах, на якія вы падпісаны, LaMejorFamilia патрэбны дазвол на выкананне ў фонавым рэжыме. Па націсканні «ОК», вам пакажацца дыялогавае акно. Націсніце «Дазволіць».\n\nЗвярніце ўвагу — гэта не значыць, што LaMejorFamilia будзе садзіць вашу батарэю. Праграма будзе працаваць у фоне толькі калі патрэбна, напрыклад пры атрыманні апавяшчэнняў або спампоўванні відэа з афіцыйных пашырэнняў.</string>
+    <string name="app_info_intent_error">Не ўдалося адкрыць звесткі пра праграму LaMejorFamilia.</string>
+    <string name="biometric_authentication_title">Разблакіруйце LaMejorFamilia</string>
+    <string name="biometric_warning">Вашы дадзеныя LaMejorFamilia былібылі толькі што зарэзерваваныя. Нягледзячы на тое, што магчымасць вельмі маленькая, усе прылады могуць паводзіць сябе па-рознаму. У рэдкасным выпадку, калі вы страціце доступ да праграмы, поўнасцю ачысціце даныя і аднавіце іх праз рэзервовую копію. Выбачайце за любую нязручнасць, якая можа з гэтага атрымацца.</string>
+    <string name="cs3wiki">LaMejorFamilia-Вікі</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">Přehrát s LaMejorFamilia</string>
+    <string name="blank_repo_message">LaMejorFamilia nemá ve výchozím nastavení nainstalované žádné zdroje. Je třeba je nainstalovat z repozitářů. \n \nPřipojte se na náš Discord nebo hledejte na internetu.</string>
+    <string name="download_all_plugins_from_repo">Varování: LaMejorFamilia nenese žádnou zodpovědnost za používání rozšíření třetích stran a neposkytuje pro ně žádnou podporu!</string>
+    <string name="biometric_authentication_title">Odemknout LaMejorFamilia</string>
+    <string name="biometric_warning">Vaše data z aplikace LaMejorFamilia byla nyní zálohována. Ačkoli je tato možnost velmi malá, různá zařízení se mohou chovat různě. Ve výjimečném případě, že se vám přístup k aplikaci zablokuje, data aplikace zcela vymažte a obnovte je ze zálohy. Velmi se omlouváme za případné nepříjemnosti z toho plynoucí.</string>
+    <string name="app_info_intent_error">Nepodařilo se otevřít informace o aplikaci LaMejorFamilia.</string>
+    <string name="battery_dialog_message">Aby bylo zajištěno nepřetržité stahování a upozornění na odebírané seriály, potřebuje aplikace LaMejorFamilia povolení ke spuštění na pozadí. Po stisknutí tlačítka OK se vám zobrazí dialog se žádostí. Stiskněte prosím „Povolit“.\n\nUpozorňujeme, že toto oprávnění neznamená, že LaMejorFamilia bude vybíjet baterii. Na pozadí bude pracovat pouze v případě potřeby, například při přijímání oznámení nebo stahování videí z oficiálních rozšíření.</string>
+    <string name="cs3wiki">LaMejorFamilia Wiki</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">Assistir com o LaMejorFamilia</string>
+    <string name="blank_repo_message">O LaMejorFamilia não tem sites instalados por padrão. É necessário instalar os sites a partir de repositórios. \n \nJunte-se ao nosso Discord ou pesquise online.</string>
+    <string name="download_all_plugins_from_repo">Aviso: O LaMejorFamilia não se responsabiliza pelo uso de extensões de terceiros e não fornece qualquer suporte às mesmas!</string>
+    <string name="biometric_authentication_title">Desbloquear o LaMejorFamilia</string>
+    <string name="biometric_warning">Os dados do seu LaMejorFamilia já foram copiados. Embora a possibilidade de isto acontecer ser muito baixa, todos os dispositivos podem comportar-se de forma diferente. No caso raro de ficar impedido de aceder à aplicação, limpe completamente os dados da aplicação e restaure a partir de uma cópia de segurança. Lamentamos qualquer incómodo causado por esta situação.</string>
+    <string name="app_info_intent_error">Não é possível abrir a informação da aplicação LaMejorFamilia.</string>
+    <string name="battery_dialog_message">Para garantir descarregamentos ininterruptos e notificações de programas de TV subscritos, o LaMejorFamilia precisa de permissão para ser executado em segundo plano. Ao premir OK, será mostrado um diálogo. Prima \"Permitir\".\n\nTenha em atenção que esta permissão não significa que o LaMejorFamilia irá esgotar a sua bateria. Este só funcionará em segundo plano quando necessário, como ao receber notificações ou baixar vídeos de extensões oficiais.</string>
+    <string name="cs3wiki">Wiki do LaMejorFamilia</string>
+</resources>

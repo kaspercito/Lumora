@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">Spela med LaMejorFamilia</string>
+    <string name="download_all_plugins_from_repo">Varning: LaMejorFamilia tar inget ansvar för att använda tredjepartstillägg och ger inget stöd för dem!</string>
+    <string name="blank_repo_message">LaMejorFamilia har inga webbplatser installerade som standard. Du måste installera webbplatser från arkiv. \n \nGå med i vår Discord eller sök online.</string>
+    <string name="biometric_authentication_title">Lås upp LaMejorFamilia</string>
+    <string name="battery_dialog_message">För att säkerställa oavbrutna nedladdningar och aviseringar för prenumererade tv-program behöver LaMejorFamilia tillstånd att köras i bakgrunden. Genom att trycka på OK kommer du få en förfrågningsdialogruta. Tryck då på \'Tillåt\'.\n\nObservera att denna behörighet inte betyder att LaMejorFamilia kommer att tömma ditt batteri. Den fungerar bara i bakgrunden när det behövs, till exempel när du tar emot aviseringar eller laddar ner videor från officiella tillägg.</string>
+    <string name="biometric_warning">Din LaMejorFamilia-data har säkerhetskopierats nu. Även om möjligheten till detta är mycket liten, kan alla enheter bete sig olika. I det sällsynta fallet att du blir utelåst från att komma åt appen, rensa appdata helt och återställ från en säkerhetskopia. Vi ber om ursäkt för eventuella besvär som detta uppstår.</string>
+    <string name="app_info_intent_error">Det gick inte att öppna LaMejorFamilias appinformation.</string>
+    <string name="cs3wiki">LaMejorFamilia Wiki</string>
+</resources>

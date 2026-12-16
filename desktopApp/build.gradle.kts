@@ -45,7 +45,7 @@ compose.desktop {
         mainClass = "com.lagradost.cloudstream4.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "Lumora"
+            packageName = "LaMejorFamilia"
             // The slimmed-down runtime that jpackage builds by default lacks jdk.crypto.ec (HTTPS to
             // GitHub then fails with SSL errors, so repositories "never download" in the installed
             // app but work from the IDE) and many modules Android plugins need. Ship them all.
@@ -62,7 +62,7 @@ compose.desktop {
             }
             windows {
                 iconFile.set(iconsRoot.resolve("icon-windows.ico"))
-                menuGroup = "Lumora"
+                menuGroup = "LaMejorFamilia"
                 shortcut = true
                 menu = true
                 dirChooser = true

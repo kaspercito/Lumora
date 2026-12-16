@@ -1,9 +1,9 @@
 <resources>
-    <string name="tv_exit_title">Lumora closed unexpectedly</string>
-    <string name="tv_exit_memory">Android closed Lumora to free memory. Try a lower video quality.</string>
+    <string name="tv_exit_title">LaMejorFamilia closed unexpectedly</string>
+    <string name="tv_exit_memory">Android closed LaMejorFamilia to free memory. Try a lower video quality.</string>
     <string name="tv_exit_native">Android reported a native crash. Try another video source.</string>
     <string name="tv_exit_crash">Android reported an application error.</string>
-    <string name="tv_exit_anr">Lumora stopped responding.</string>
-    <string name="tv_exit_signal">A system signal stopped Lumora. The cause is unknown.</string>
+    <string name="tv_exit_anr">LaMejorFamilia stopped responding.</string>
+    <string name="tv_exit_signal">A system signal stopped LaMejorFamilia. The cause is unknown.</string>
     <string name="tv_exit_message">%1$s\n\n%2$s · Android %3$s · TV-%4$d-%5$d\n\nIf this happens again, take a photo of this code. This report stays on your TV.</string>
 </resources>

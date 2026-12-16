@@ -1,0 +1,8 @@
+<resources>
+    <string name="play_with_app_name">Pasang dengan LaMejorFamilia</string>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="cs3wiki">Wiki LaMejorFamilia</string>
+    <string name="app_info_intent_error">Tidak dapat membuka info aplikasi LaMejorFamilia.</string>
+    <string name="biometric_authentication_title">Buka LaMejorFamilia</string>
+    <string name="download_all_plugins_from_repo">Amaran: LaMejorFamilia tidak bertanggungjawab atas penggunaan tambahan pihak ketiga dan tidak memberi sumbang kepada mereka!</string>
+</resources>

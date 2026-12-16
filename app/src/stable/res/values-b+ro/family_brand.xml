@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">Joacă cu LaMejorFamilia</string>
+    <string name="blank_repo_message">LaMejorFamilia nu are niciun site instalat din start. Trebuie să instalați site-urile din depozite. \n \nAlăturați-vă Discord-ului nostru sau căutați online.</string>
+    <string name="biometric_authentication_title">Deblocați LaMejorFamilia</string>
+    <string name="battery_dialog_message">Pentru a asigura descărcările neîntrerupte și notificările pentru serialele TV la care ești abonat, LaMejorFamilia are nevoie de permisiunea de a rula în fundal. Apăsând pe OK, vei fi direcționat către informațiile aplicației. Acolo, derulează la \"App battery usage\" și setează utilizarea bateriei la \"Unrestricted\". Te rog să reții, această permisiune nu înseamnă că LaMejorFamilia îți va consuma bateria. Va opera în fundal doar când este necesar, cum ar fi atunci când primește notificări sau descarcă videoclipuri din extensiile oficiale. Dacă alegi să anulezi, poți ajusta această setare mai târziu în \"General Settings\".</string>
+    <string name="biometric_warning">Datele dvs. LaMejorFamilia au fost salvate acum. Deși posibilitatea acestui lucru este foarte mică, toate dispozitivele se pot comporta diferit. În cazul rar, în care nu aveți acces la aplicație, ștergeți complet datele aplicației și restaurați dintr-o copie de rezervă. Ne pare foarte rău pentru orice neplăcere care decurge din aceasta.</string>
+    <string name="app_info_intent_error">Imposibil de deschis informațiile aplicației LaMejorFamilia.</string>
+    <string name="cs3wiki">LaMejorFamilia Wiki</string>
+</resources>

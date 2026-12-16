@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="play_with_app_name">Смотреть с LaMejorFamilia</string>
+    <string name="blank_repo_message">В LaMejorFamilia по умолчанию не установлены сайты. Вам необходимо установить сайты из репозиториев. \n \nПрисоединяйтесь к нашему Discord-серверу или найдите в интернете.</string>
+    <string name="download_all_plugins_from_repo">Внимание: LaMejorFamilia не несёт ответственность за сторонние файлы и не поддерживает их!</string>
+    <string name="biometric_authentication_title">Разблокировать LaMejorFamilia</string>
+    <string name="app_info_intent_error">Не удаётся открыть информацию о приложении LaMejorFamilia.</string>
+    <string name="biometric_warning">Ваши данные в LaMejorFamilia были скопированы. Хотя вероятность этого очень мала, все устройства могут вести себя по-разному. В редких случаях, когда доступ к приложению заблокирован, полностью удалите данные приложения и восстановите их из резервной копии. Мы приносим свои извинения за любые неудобства, связанные с этим.</string>
+    <string name="battery_dialog_message">Чтобы обеспечить бесперебойное скачивание и получение уведомлений о телепередачах, на которые вы подписаны, LaMejorFamilia необходимо разрешение на запуск в фоновом режиме. Нажав OK, вы увидите запрос. Там нажмите «Разрешить».\n\nПожалуйста, обратите внимание, что это разрешение не означает, что LaMejorFamilia разрядит вашу батарею. Он будет работать в фоновом режиме только при необходимости, например, при получении уведомлений или загрузке видео из официальных дополнений.</string>
+    <string name="cs3wiki">LaMejorFamilia Вики</string>
+</resources>

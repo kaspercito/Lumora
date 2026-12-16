@@ -81,9 +81,9 @@ class AccountViewModel2(
                     copy(
                         editAccount = DataStoreHelper.Account(
                             /** Last => maxOf, this WILL break if we allow other sorting orders */
-                            keyIndex = (accounts.sorted.lastOrNull() ?: 0) + 1,
+                            keyIndex = FamilyCloud.nextIndex(accounts.data.keys),
                             /** This is not "translated", but that should not really be a problem */
-                            name = "Account ${accounts.data.size + 1}",
+                            name = "Perfil ${accounts.data.size + 1}",
                             customImage = null,
                             defaultImageIndex = Random.nextInt(DataStoreHelper.profileImages.indices),
                             lockPin = null,
@@ -93,17 +93,9 @@ class AccountViewModel2(
             }
 
             is AccountAction.DeleteAccount -> {
+                if (action.accountKeyIndex == 0 || action.accountKeyIndex == DataStoreHelper.selectedKeyIndex) return
+                FamilyCloud.unlink(action.accountKeyIndex)
                 removeKeys(action.accountKeyIndex.toString())
-
-                /** If we remove the logged in account,
-                 * then we switch to the default account */
-                if (action.accountKeyIndex == DataStoreHelper.selectedKeyIndex) {
-                    val nextAccount = state.value.accounts.data[defaultAccount.keyIndex]
-                    /** This should never be non-null, but just in case! */
-                        ?: defaultAccount
-                    DataStoreHelper.setAccount(nextAccount)
-                    updateState { copy(lastLoginKeyIndex = nextAccount.keyIndex) }
-                }
 
                 updateAccount { accounts ->
                     val pendingAccounts = accounts.removing(action.accountKeyIndex)

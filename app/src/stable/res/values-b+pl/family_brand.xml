@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LaMejorFamilia</string>
+    <string name="blank_repo_message">LaMejorFamilia nie ma domyślnie zainstalowanych żadnych witryn. Musisz zainstalować witryny z repozytoriów. \n \nDołącz do naszego Discorda lub poszukaj online.</string>
+    <string name="download_all_plugins_from_repo">Uwaga: LaMejorFamilia nie ponosi żadnej odpowiedzialności za korzystanie z rozszerzeń innych dostawców i nie zapewnia dla nich żadnego wsparcia!</string>
+    <string name="play_with_app_name">Odtwórz w LaMejorFamilia</string>
+    <string name="biometric_authentication_title">Odblokuj LaMejorFamilia</string>
+    <string name="biometric_warning">Kopia zapasowa Twoich danych LaMejorFamilia została teraz utworzona. Chociaż prawdopodobieństwo tego jest bardzo niskie, wszystkie urządzenia mogą zachowywać się inaczej. W rzadkich przypadkach, gdy dostęp do aplikacji zostanie zablokowany, należy całkowicie wyczyścić dane aplikacji i przywrócić je z kopii zapasowej. Bardzo nam przykro z powodu wszelkich niedogodności z tym związanych.</string>
+    <string name="app_info_intent_error">Nie można otworzyć informacji o aplikacji LaMejorFamilia.</string>
+    <string name="battery_dialog_message">Aby zapewnić nieprzerwane pobieranie i powiadomienia o subskrybowanych programach, LaMejorFamilia potrzebuje pozwolenia na działanie w tle. Po naciśnięciu OK wyświetli się okno dialogowe. Naciśnij „Zezwól”.\n\nPamiętaj, że to pozwolenie nie oznacza, że LaMejorFamilia będzie zużywać baterię. Będzie działać w tle tylko wtedy, gdy będzie to konieczne, na przykład podczas odbierania powiadomień lub pobierania filmów z oficjalnych rozszerzeń.</string>
+    <string name="cs3wiki">Wiki LaMejorFamilia</string>
+</resources>

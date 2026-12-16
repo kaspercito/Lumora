@@ -5,13 +5,13 @@
     <string name="title_downloads">Descargas</string>
     <string name="title_settings">Ajustes</string>
     <string name="search_hint">Buscar…</string>
-    <string name="empty_home">Aún no hay nada aquí. Los proveedores y el reproductor llegarán pronto a Lumora para Windows.</string>
+    <string name="empty_home">Aún no hay nada aquí. Los proveedores y el reproductor llegarán pronto a LaMejorFamilia para Windows.</string>
     <string name="empty_library">Tu biblioteca está vacía.</string>
     <string name="empty_downloads">No hay descargas.</string>
     <string name="settings_appearance">Apariencia</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_about">Acerca de</string>
-    <string name="settings_version">Lumora para Windows</string>
+    <string name="settings_version">LaMejorFamilia para Windows</string>
     <string name="theme_dark">Negro</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_light">Claro</string>
@@ -34,7 +34,7 @@
     <string name="resolving_links">Buscando fuentes…</string>
     <string name="no_links">No se encontraron fuentes para este título.</string>
     <string name="choose_source">Elige una fuente</string>
-    <string name="vlc_missing">Se necesita VLC (64 bits) para reproducir. Instálalo desde videolan.org y reinicia Lumora.</string>
+    <string name="vlc_missing">Se necesita VLC (64 bits) para reproducir. Instálalo desde videolan.org y reinicia LaMejorFamilia.</string>
     <string name="pause">Pausar</string>
     <string name="resume">Reanudar</string>
     <string name="close">Cerrar</string>
@@ -64,7 +64,7 @@
     <string name="sources_installed_none">Aún no instalaste nada. Elige un plugin de la lista de abajo.</string>
     <string name="source_working">Funcionando</string>
     <string name="source_no_home">Esta fuente no tiene página de inicio. Usa Buscar para encontrar títulos en ella.</string>
-    <string name="welcome_title">Bienvenido a Lumora</string>
+    <string name="welcome_title">Bienvenido a LaMejorFamilia</string>
     <string name="welcome_body">Para reproducir necesitas al menos una fuente. Añade un repositorio e instala plugins desde Ajustes › Fuentes.</string>
     <string name="welcome_action">Añadir fuentes</string>
     <string name="install">Instalar</string>
