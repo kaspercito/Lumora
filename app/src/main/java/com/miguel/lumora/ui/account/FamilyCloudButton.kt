@@ -80,7 +80,9 @@ internal fun FamilyCloudButton(state: AccountState, onAction: (AccountAction) ->
                         OutlinedTextField(value = host, onValueChange = { host = it }, singleLine = true,
                             enabled = !busy, label = { Text("Servidor de Nextcloud") },
                             placeholder = { Text("https://tu-servidor") }, modifier = Modifier.focusOutline())
-                        Button(enabled = host.isNotBlank() && !busy, onClick = {
+                        val server = remember(host) { runCatching { FamilyAddress.base(host) }.getOrNull() }
+                        Text(if (server == null) "Pega la dirección de tu página de archivos. La app detectará el servidor HTTPS." else "Servidor detectado · $server")
+                        Button(enabled = server != null && !busy, onClick = {
                             runTask {
                                 val login = withContext(Dispatchers.IO) { FamilyDav.start(host) }
                                 browser = login.browser
@@ -114,6 +116,7 @@ internal fun FamilyCloudButton(state: AccountState, onAction: (AccountAction) ->
                         Button(onClick = { runCatching { uri.openUri(browser) } }) { Text("Abrir en este dispositivo") }
                     }
                 } else {
+                    Text("Para compartir repositorios y extensiones, entra en Ajustes → Extensiones → Selección familiar.")
                     Text("El perfil en uso sincroniza favoritos, lista y progreso cada minuto con la app abierta. El PIN y el nombre se copian al crear el perfil y luego se gestionan en cada dispositivo.")
                     val accounts = state.accounts.data.values
                     val available = remote.filter { item -> accounts.none { FamilyCloud.link(ctx, it.keyIndex) == item.id } }

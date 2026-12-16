@@ -84,8 +84,7 @@ internal object FamilyDav {
     }
     data class Login(val base: String, val browser: String, val poll: String, val token: String)
     fun start(server: String): Login {
-        val base = "https://" + server.trim().removePrefix("https://").trimEnd('/')
-        require(!base.contains('?') && !base.contains('#'))
+        val base = FamilyAddress.base(server)
         val json = JSONObject(call("$base/index.php/login/v2", "POST", "").body)
         val poll = json.getJSONObject("poll")
         return Login(base, sameHost(base, json.getString("login")),
@@ -105,9 +104,10 @@ internal object FamilyDav {
         require(cipher.iv.size == 12)
         file(ctx).writeBytes(cipher.iv + cipher.doFinal(account.toString().toByteArray()))
     }
-    fun exchange(ctx: Context, body: String? = null, condition: String? = null): Answer {
+    fun exchange(ctx: Context, body: String? = null, condition: String? = null, catalog: Boolean = false): Answer {
         val account = session(ctx)
-        val url = account.getString("server").trimEnd('/') + "/remote.php/webdav/LaMejorFamilia-v1.json"
+        val filename = if (catalog) "LaMejorFamilia-repos-v1.json" else "LaMejorFamilia-v1.json"
+        val url = account.getString("server").trimEnd('/') + "/remote.php/webdav/$filename"
         val secret = account.getString("loginName") + ":" + account.getString("appPassword")
         val auth = "Basic " + Base64.encodeToString(secret.toByteArray(), Base64.NO_WRAP)
         return call(url, if (body == null) "GET" else "PUT", body, auth, condition)

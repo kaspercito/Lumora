@@ -22,6 +22,14 @@ En la pantalla de perfiles, abre **Nube familiar**. Puedes usar una cuenta de Ne
 
 En el primer dispositivo usa **Compartir** junto al perfil. En el otro entra con la misma cuenta y elige **Añadir aquí**. El perfil activo intercambia favoritos, lista y progreso al entrar, cada minuto en primer plano y al salir si hay conexión. Los cambios locales prevalecen si se modifica la misma entrada a la vez. Instala las mismas extensiones en ambos dispositivos por separado. El nombre, el avatar integrado y el verificador del PIN se copian al compartir y después se administran localmente. El PIN limita acceso en la interfaz y no cifra el historial. Los titulares de la cuenta de nube pueden leer el archivo LaMejorFamilia-v1.json. Desconectar no lo borra. Revoca los dispositivos que ya no uses en Seguridad de Nextcloud. El archivo admite hasta 6 MiB.
 
+## Selección familiar de extensiones en Android y TV
+
+Vincula la misma cuenta de Nextcloud desde Nube familiar. En el primer dispositivo configura los repositorios y descarga las extensiones que quieras recomendar. En Ajustes → Extensiones → Selección familiar, revisa los enlaces y elige **Ser administrador y compartir**. La clave de firma se queda en ese dispositivo. Usa **Actualizar selección** después de cambiar tus recomendaciones.
+
+En los demás dispositivos compara el código del administrador y elige **Aplicar selección familiar**. Se conservan las instalaciones existentes. Abre la app de nuevo para cargar las extensiones. Los familiares pueden añadir sus propios repositorios y extensiones. Las extensiones se instalan por dispositivo y se comparten entre sus perfiles. No se transfieren películas, complementos locales ni enlaces con credenciales o parámetros de consulta. Usa únicamente fuentes de confianza y autorizadas.
+
+El archivo LaMejorFamilia-repos-v1.json es independiente de los perfiles. Si pierdes el administrador, conserva una copia de ese archivo y renómbralo en Nextcloud antes de crear otra selección. Para aceptar una firma nueva en los receptores tendrás que desconectar y volver a vincular la nube. Desconectar también elimina los vínculos de sincronización de perfiles locales.
+
 ## 1) Subir el proyecto a GitHub (una sola vez)
 
 1. Crea el repositorio **kaspercito/Lumora** como **público** (la app lee los *Releases* sin iniciar sesión;

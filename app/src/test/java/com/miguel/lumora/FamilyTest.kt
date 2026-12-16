@@ -4,6 +4,23 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class FamilyTest {
+    @Test fun serverAddresses() {
+        val base = "https://example.org"
+        assertEquals(base, FamilyAddress.base("example.org"))
+        assertEquals(base, FamilyAddress.base("$base/apps/subscriptionmanager/"))
+        assertEquals(base, FamilyAddress.base("$base/apps/files/?dir=/"))
+        assertEquals("$base/cloud", FamilyAddress.base("$base/cloud/index.php/apps/files/"))
+        assertEquals("$base/cloud", FamilyAddress.base("$base/cloud/remote.php/dav/files/user/"))
+        assertTrue(runCatching { FamilyAddress.base("http://example.org") }.isFailure)
+        assertTrue(runCatching { FamilyAddress.base("https://user@example.org/") }.isFailure)
+    }
+    @Test fun repositoryAddresses() {
+        assertTrue(FamilyAddress.shareable("https://example.org/builds/repo.json"))
+        for (url in listOf("http://example.org/repo.json", "https://user:password@example.org/repo.json",
+            "https://example.org/repo.json?key=private", "https://example.org/repo.json#fragment", "invalid")) {
+            assertFalse(FamilyAddress.shareable(url))
+        }
+    }
     @Test fun pinLimits() {
         for (pin in listOf("", "123", "123456789", "111a", " 1234")) assertFalse(ProfilePin.valid(pin))
         for (pin in listOf("0123", "00000000", "12345")) assertTrue(ProfilePin.valid(pin))

@@ -1,5 +1,11 @@
 package com.lagradost.cloudstream3.ui.settings.extensions
 
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import com.lagradost.cloudstream3.ui.account.FamilyDav
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.DialogInterface
@@ -78,14 +84,84 @@ class ExtensionsFragment : BaseFragment<FragmentExtensionsBinding>(
         setSystemBarsPadding()
     }
 
+    private fun openFamilyCatalog(button: android.widget.Button) {
+        val host = activity ?: return
+        val lifecycle = viewLifecycleOwner
+        fun notice(text: String) {
+            if (!isAdded || host.isFinishing || host.isDestroyed) return
+            AlertDialog.Builder(host).setTitle(R.string.family_selection)
+                .setMessage(text).setPositiveButton(android.R.string.ok, null).show().setDefaultFocus()
+        }
+        if (!FamilyDav.linked(host)) {
+            notice("En la pantalla de perfiles, abre Nube familiar y vincula la misma cuenta de Nextcloud en cada dispositivo. Después vuelve aquí.")
+            return
+        }
+        fun work(label: String, task: suspend () -> Unit) {
+            if (!button.isEnabled) return
+            button.isEnabled = false
+            button.text = label
+            lifecycle.lifecycleScope.launch {
+                try {
+                    task()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: SecurityException) {
+                    notice("El administrador cambió. Verifica la cuenta y el código con tu familia antes de volver a vincular este dispositivo.")
+                } catch (_: Exception) {
+                    notice("No se pudo completar la operación. Revisa tu conexión y la cuenta de Nextcloud. Si otro dispositivo publicó cambios, abre la selección de nuevo.")
+                } finally {
+                    button.setText(R.string.family_selection)
+                    button.isEnabled = true
+                }
+            }
+        }
+        work("Consultando selección…") {
+            val remote = withContext(Dispatchers.IO) { FamilyCatalog.read(host) }
+            if (remote != null && !remote.owner) {
+                AlertDialog.Builder(host).setTitle("Selección familiar")
+                    .setMessage("Comprueba el código con el administrador · ${remote.code}\n\n" +
+                        remote.summary + "\n\nSe añadirán las extensiones que falten sin borrar las tuyas. Las extensiones ejecutan código. Acepta solo si reconoces la selección.")
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton("Aplicar selección familiar") { _, _ ->
+                        work("Descargando extensiones…") {
+                            val result = withContext(Dispatchers.IO) { FamilyCatalog.install(host, remote) }
+                            reloadRepositories()
+                            notice(result)
+                        }
+                    }.show().setDefaultFocus()
+            } else {
+                val entries = withContext(Dispatchers.IO) { FamilyCatalog.local(host) }
+                if (entries.isEmpty()) {
+                    notice("Todavía no hay repositorios HTTPS compatibles. Añade uno en el dispositivo administrador y descarga las extensiones que quieras compartir. Después vuelve aquí.")
+                    return@work
+                }
+                val intro = if (remote == null)
+                    "Este dispositivo será el administrador. Hazlo primero en tu celular. Los demás podrán aplicar tu selección y añadir sus propias extensiones."
+                else "Este dispositivo administra la selección · ${remote.code}\nLa lista nueva sustituye a la anterior en la nube. No se elimina nada de los otros dispositivos."
+                val summary = entries.joinToString("\n") { "${it.name} (${it.plugins.size})\n${it.url}" }
+                AlertDialog.Builder(host).setTitle("Compartir con la familia")
+                    .setMessage("$intro\n\n$summary\n\nSe comparten las direcciones HTTPS sin parámetros y los identificadores de extensiones instaladas. Revisa los enlaces antes de enviar.")
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(if (remote == null) "Ser administrador y compartir" else "Actualizar selección") { _, _ ->
+                        work("Publicando selección…") {
+                            val code = withContext(Dispatchers.IO) { FamilyCatalog.publish(host, entries, remote) }
+                            notice("Selección publicada · $code\n\nEn los otros dispositivos abre Ajustes → Extensiones → Selección familiar y compara el código antes de aplicar.")
+                        }
+                    }.show().setDefaultFocus()
+            }
+        }
+    }
+
+
     override fun onBindingCreated(binding: FragmentExtensionsBinding) {
+        binding.familySelection.setOnClickListener { openFamilyCatalog(binding.familySelection) }
         setUpToolbar(R.string.extensions)
         setToolBarScrollFlags()
 
         binding.repoRecyclerView.apply {
             setLinearListLayout(
                 isHorizontal = false,
-                nextUp = R.id.settings_toolbar, // FOCUS_SELF, // back has no id so we cant :pensive:
+                nextUp = R.id.family_selection,
                 nextDown = R.id.plugin_storage_appbar,
                 nextRight = FOCUS_SELF,
                 nextLeft = R.id.nav_rail_view
@@ -153,6 +229,9 @@ class ExtensionsFragment : BaseFragment<FragmentExtensionsBinding>(
         observe(extensionViewModel.repositories) { repos ->
             binding.repoRecyclerView.isVisible = repos.isNotEmpty()
             binding.blankRepoScreen.isVisible = repos.isEmpty()
+            binding.pluginStorageAppbar.nextFocusUpId = if (repos.isEmpty()) R.id.family_selection else R.id.repo_recycler_view
+            binding.addRepoButtonImageview.nextFocusUpId = binding.pluginStorageAppbar.nextFocusUpId
+            binding.familySelection.nextFocusDownId = if (repos.isEmpty()) R.id.plugin_storage_appbar else R.id.repo_recycler_view
             (binding.repoRecyclerView.adapter as? RepoAdapter)?.submitList(repos.toList())
             pluginViewModel.updatePluginList(binding.root.context, repos.toList())
         }

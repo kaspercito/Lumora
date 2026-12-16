@@ -26,6 +26,17 @@
             app:titleTextColor="?attr/textColor"
             tools:title="Overlord" />
 
+        <Button
+            android:id="@+id/family_selection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:focusable="true"
+            android:foreground="@drawable/outline_drawable"
+            android:nextFocusUp="@id/settings_toolbar"
+            android:text="@string/family_selection"
+            android:textAllCaps="false" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
     <!--    <include layout="@layout/standard_toolbar" />-->
@@ -37,7 +48,7 @@
         android:layout_marginBottom="80dp"
         android:background="?attr/primaryBlackBackground"
         android:clipToPadding="false"
-        android:nextFocusUp="@id/settings_toolbar"
+        android:nextFocusUp="@id/family_selection"
         android:nextFocusDown="@id/plugin_storage_appbar"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
@@ -62,6 +73,7 @@
 
     <LinearLayout
         android:id="@+id/blank_repo_screen"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="?attr/primaryBlackBackground"
