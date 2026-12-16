@@ -10,6 +10,10 @@ import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Rect
 import android.os.Bundle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.util.AttributeSet
 import android.util.Log
 import android.view.Gravity
@@ -1358,6 +1362,19 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 showToast(R.string.safe_mode_file, Toast.LENGTH_LONG)
             }
         } else if (lastError == null) {
+            if (isLayout(TV) && android.os.Build.VERSION.SDK_INT >= 30) {
+                lifecycleScope.launch {
+                    val notice = withContext(Dispatchers.IO) {
+                        TvExitReport.read(applicationContext)
+                    } ?: return@launch
+                    if (isFinishing || isDestroyed) return@launch
+                    AlertDialog.Builder(this@MainActivity)
+                        .setTitle(R.string.tv_exit_title)
+                        .setMessage(notice)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show().setDefaultFocus()
+                }
+            }
             ioSafe {
                 DataStoreHelper.currentHomePage?.let { homeApi ->
                     mainPluginsLoadedEvent.invoke(loadSinglePlugin(this@MainActivity, homeApi))

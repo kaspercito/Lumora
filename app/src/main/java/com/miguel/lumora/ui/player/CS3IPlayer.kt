@@ -1148,7 +1148,6 @@ class CS3IPlayer : IPlayer {
 
                     val factory = if (isSoftwareDecodingEnabled) {
                         FixedNextRenderersFactory(context, compressor).apply {
-                            setEnableDecoderFallback(true)
                             setExtensionRendererMode(
                                 if (isSoftwareDecodingPreferred)
                                     DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER
@@ -1177,6 +1176,8 @@ class CS3IPlayer : IPlayer {
                         }
                     }
 
+                    // Also try the next available codec when the TV's default codec fails to start.
+                    factory.setEnableDecoderFallback(true)
                     val style = CustomDecoder.style
                     // Custom TextOutput to apply cue styling and rules to all subtitles
                     val customTextOutput = TextOutput { cue ->
@@ -1293,18 +1294,15 @@ class CS3IPlayer : IPlayer {
         val extractorFactor = UpdatedDefaultExtractorsFactory()
             .setFragmentedMp4ExtractorFlags(FragmentedMp4Extractor.FLAG_MERGE_FRAGMENTED_SIDX)
 
-        // Create an online connection with cache for all online sources
-        val dataSourceFactory = if (onlineSource == null) {
-            null
-        } else {
-            if (simpleCache == null)
-                simpleCache = getCache(context, simpleCacheSize)
-
-            val cacheFactory = CacheDataSource.Factory().apply {
-                simpleCache?.let { setCache(it) }
-                setUpstreamDataSourceFactory(onlineSource)
-            }
-            cacheFactory
+        // A CacheDataSource without a cache fails when Media3 opens the stream.
+        val dataSourceFactory: DataSource.Factory? = onlineSource?.let { upstream ->
+            if (simpleCacheSize <= 0L) return@let upstream
+            val cache = simpleCache ?: getCache(context.applicationContext, simpleCacheSize)
+                ?.also { simpleCache = it } ?: return@let upstream
+            CacheDataSource.Factory()
+                .setCache(cache)
+                .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
+                .setUpstreamDataSourceFactory(upstream)
         }
 
         val defaultMediaSourceFactory = if (dataSourceFactory != null) {
@@ -1990,7 +1988,9 @@ class CS3IPlayer : IPlayer {
             val onlineSourceFactory =
                 createVideoSource(
                     link = link,
-                    engine = tryCreateEngine(context, simpleCacheSize),
+                    // Reuse OkHttp on TV instead of starting a second native network stack.
+                    engine = if (isLayout(TV) || interceptor != null) null
+                        else tryCreateEngine(context, simpleCacheSize),
                     interceptor = interceptor
                 )
 

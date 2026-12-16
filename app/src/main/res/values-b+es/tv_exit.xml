@@ -1,0 +1,9 @@
+<resources>
+    <string name="tv_exit_title">Lumora se cerró inesperadamente</string>
+    <string name="tv_exit_memory">Android cerró Lumora para liberar memoria. Prueba una calidad de video menor.</string>
+    <string name="tv_exit_native">Android registró un fallo en un componente nativo. Prueba otra fuente de video.</string>
+    <string name="tv_exit_crash">Android registró un error de la aplicación.</string>
+    <string name="tv_exit_anr">Lumora dejó de responder.</string>
+    <string name="tv_exit_signal">Una señal del sistema detuvo Lumora. Se desconoce el motivo.</string>
+    <string name="tv_exit_message">%1$s\n\n%2$s · Android %3$s · TV-%4$d-%5$d\n\nSi vuelve a ocurrir, toma una foto de este código. Este informe se queda en tu TV.</string>
+</resources>
